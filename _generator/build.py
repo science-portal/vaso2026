@@ -9,7 +9,7 @@ import html, json, os, random, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import data_build_a, data_build_b, data_written_a, data_written_b  # noqa: E402
+import data_build_a, data_build_b, data_written_a, data_written_b, data_handbook as HB  # noqa: E402
 
 BUILD = data_build_a.EVENTS + data_build_b.EVENTS
 WRITTEN = data_written_a.EVENTS + data_written_b.EVENTS
@@ -46,7 +46,7 @@ def slides_file(e):
 
 
 def eye_label(e):
-    return {"impact": "ANSI Z87+ impact glasses", "splash": "Indirect-vent splash goggles", None: "No eye protection"}[e["eye"]]
+    return {"impact": "ANSI Z87+ impact glasses", "splash": "Z87+ indirect-vent goggles", None: "No eye protection"}[e["eye"]]
 
 
 # ───────────────────────── shared chrome ─────────────────────────
@@ -94,6 +94,7 @@ def nav(prefix, active=None):
         <div class="gnav-drop"><div class="gnav-drop-label">Build · 45 min · eye protection required</div>{links(BUILD)}</div></div>
       <div class="gnav-item"><button class="gnav-link{w_act}" data-drop aria-expanded="false" aria-haspopup="true">Written Events <span class="caret">▾</span></button>
         <div class="gnav-drop"><div class="gnav-drop-label">Written & lab · 30 min</div>{links(WRITTEN)}</div></div>
+      <a class="gnav-link{' active' if active == 'coaches' else ''}" href="{prefix}coaches.html">Coaches & Families</a>
     </div>
     <div class="yr-switch" role="group" aria-label="Season"><a href="{prefix}2026/index.html">2026</a><a href="{prefix}index.html" class="on" aria-current="true">2027</a></div>
     <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">☀️</button>
@@ -103,6 +104,7 @@ def nav(prefix, active=None):
     <a class="gnav-mlink{home_cls}" href="{prefix}index.html">🏠 Home</a>
     <div class="gnav-msection">Build Events</div>{links(BUILD, True)}
     <div class="gnav-msection">Written Events</div>{links(WRITTEN, True)}
+    <div class="gnav-msection">More</div><a class="gnav-mlink" href="{prefix}coaches.html">🧭 Coaches & Families guide</a>
     <div class="gnav-msection">Past seasons</div><a class="gnav-mlink" href="{prefix}2026/index.html">📁 2025–2026 archive</a>
   </div>
 </nav>
@@ -204,6 +206,8 @@ def landing():
         <li>Up to <strong>15 students</strong> per team, grades 3–5.</li>
         <li>Most events: <strong>2 students</strong>. Picture This & Codebusters: <strong>3</strong>.</li>
         <li>Schools with several teams send students per team number — teams may not mix.</li></ul></div>
+      <div class="card"><h3>⏰ Written-event time conflicts</h3><p>These pairs run at the same time — pick one:</p><ul>{''.join(f"<li><strong>{esc(a)}</strong> ⟷ <strong>{esc(b)}</strong></li>" for a, b in HB.CONFLICT_PAIRS)}</ul><p style="margin-top:8px">Build events take a one-hour slot that overlaps two written sessions.</p></div>
+      <div class="card"><h3>🏅 Awards</h3><ul><li>Medals for the <strong>top 10</strong> in each event.</li><li>No team trophies — results aren't combined.</li><li>Parade of Teams before awards — bring a banner!</li><li>A coach must collect medals; none are mailed.</li></ul><p style="margin-top:8px"><a href="coaches.html" style="color:var(--acc-ink);font-weight:700">Full Coaches & Families guide →</a></p></div>
       <div class="card"><h3>📘 How to use this site</h3><ul>
         <li>Each event page has a <strong>Study Guide</strong>, <strong>flashcards</strong>, <strong>slides</strong>, and an auto-graded <strong>practice test</strong>.</li>
         <li>Build events add <strong>materials</strong>, <strong>scoring math</strong>, a <strong>build plan</strong>, and a <strong>shopping list</strong> for home practice.</li>
@@ -236,8 +240,23 @@ def eye_callout(e):
     if e["eye"] == "impact":
         return callout("gold", "⚠️ Safety — required to compete", ["Bring **ANSI Z87+ impact-rated safety glasses** (the Z87+ mark must be on them).", "Regular eyeglasses are **not** safety rated.", "No eye protection → you may try to get some (no extra time); if you can't, you get a **no-show score**."])
     if e["eye"] == "splash":
-        return callout("gold", "⚠️ Safety — required to compete", ["Bring **indirect-vent chemical splash goggles** (Category C, marked Z87). Regular safety glasses are NOT enough.", "Goggles must seal around the eyes; if you can see straight through the vents, they're not indirect-vent.", "No goggles → **no-show score**."])
+        return callout("gold", "⚠️ Safety — required to compete", ["Bring **indirect-vent chemical splash goggles that are also marked Z87+** — they count as both impact (Category B) and splash (Category C) protection.", "Why: this event's text lists Z87+ impact glasses, but its picture and the Materials Overview say indirect-vent goggles. Z87+ indirect-vent goggles satisfy both.", "Goggles must seal around the eyes; if you can see straight through the vents, they're not indirect-vent.", "No eye protection → you may try to get some (no extra time); if you can't, you get a **no-show score**."])
     return ""
+
+
+def schedule_callout(e):
+    items = []
+    if e["kind"] == "build":
+        items.append(HB.BUILD_SLOT_NOTE)
+    elif e["slug"] in HB.SLUG_CONFLICT:
+        items.append(f"**{e['name']}** is held at the **same time as {HB.SLUG_CONFLICT[e['slug']]}** — a student can do one or the other, not both.")
+        items.append("Written tests are 30 minutes at fixed times. All teams from the same school take this test at the same time.")
+    else:
+        items.append("Written tests are 30 minutes at fixed times. All teams from the same school take this test at the same time.")
+    if e["grade"] == "3rd":
+        items.append(HB.THIRD_GRADE_NOTE)
+    items.append("Check in 5–10 minutes early — once the door closes, late students can't enter.")
+    return callout("note", "⏰ Scheduling (from the Division A Handbook)", items)
 
 
 def topics_html(e):
@@ -288,6 +307,7 @@ def build_page(e):
     stats = "".join(f'<div class="stat-box"><b>{esc(v)}</b><span>{esc(l)}</span></div>' for v, l in e["stats"])
     overview = (f'<div class="callout"><h4>📋 The challenge</h4><p>{md(e["challenge"])}</p></div><div class="stats-row">{stats}</div>'
                 + eye_callout(e)
+                + schedule_callout(e)
                 + callout("red", "🚫 Key rules & restrictions", e["restrictions"])
                 + callout("green", "📝 Written assessment topics", e["assessment"]))
     mats = "".join(f'<div class="mat"><span class="e" aria-hidden="true">{m[0]}</span><div><h4>{esc(m[1])}</h4><p>{md(m[2])}</p></div><span class="q">{esc(m[3])}</span></div>' for m in e["materials"])
@@ -331,6 +351,15 @@ def build_page(e):
     return event_shell(e, tabs, body)
 
 
+def short_format(e):
+    f = e["format"]
+    if "Laser" in f: return "Test + laser"
+    if "Lab" in f: return "Lab + report"
+    if "Map" in f: return "Map test"
+    if "stations" in f: return "Test / stations"
+    return "Written test"
+
+
 def written_page(e):
     tabs = [("overview", "Overview"), ("study", "Study Guide"), ("vocab", "Vocabulary"), ("skills", "Skills Practice"),
             ("tips", "Tips"), ("resources", "Slides & Test"), ("checklist", "Checklist")]
@@ -351,10 +380,10 @@ def written_page(e):
         scoring = callout("", "📊 Scoring", text=e["scoring"])
     scoring += callout("green", "🤝 Tiebreakers", [f"{i+1}. {t}" for i, t in enumerate(e["tiebreakers"])]) + notes_callout(e)
     stats = "".join(f'<div class="stat-box"><b>{esc(v)}</b><span>{esc(l)}</span></div>' for v, l in [
-        (str(e["team"]), "Students per team"), (str(e["minutes"]), "Minutes"), (e["format"].split(" (")[0].replace("Written test or stations", "Test / stations"), "Format"),
+        (str(e["team"]), "Students per team"), (str(e["minutes"]), "Minutes"), (short_format(e), "Format"),
         ("3rd" if e["grade"] == "3rd" else "3–5", "Grade"), ("✓" if e["eye"] else "—", "Eye protection")])
     overview = (f'<div class="callout"><h4>📋 The competition</h4><p>{md(e["challenge"])}</p></div><div class="stats-row">{stats}</div>'
-                + eye_callout(e) + bring + extras + scoring)
+                + eye_callout(e) + schedule_callout(e) + bring + extras + scoring)
     skills = (callout("", "📖 Official topic list", e["manual_topics"])
               + callout("green", "🧩 Example tasks from the manual — practice each one", e["examples"]))
     tips = '<div class="tips">' + "".join(f'<div class="tip"><span class="e" aria-hidden="true">{t[0]}</span><h4>{esc(t[1])}</h4><p>{md(t[2])}</p></div>' for t in e["tips"]) + "</div>"
@@ -390,6 +419,28 @@ def event_shell(e, tabs, body):
   </header>
   {tabbar(tabs)}
   {body}
+</main>
+"""
+    out += foot("")
+    return out
+
+
+# ───────────────────────── coaches & families guide ─────────────────────────
+
+def coaches_page():
+    out = head(f"Coaches & Families Guide — {SITE_TITLE} {SEASON}", "Key dates, time conflicts, tournament-day rules, awards, and appeals from the 2026–27 VASO Division A Handbook.", "", "#18C5D9")
+    out += nav("", "coaches")
+    secs = []
+    for title, items in HB.GUIDE:
+        secs.append(f'<div class="topic"><h4>{esc(title)}</h4><ul style="padding-left:18px;display:grid;gap:6px">' + "".join(f'<li style="font-size:.9rem;color:var(--text)">{md(i)}</li>' for i in items) + "</ul></div>")
+    out += f"""<main class="page narrow" id="main">
+  <header class="ev-hero">
+    <div class="crumbs"><a href="index.html">Home</a> / Coaches & Families</div>
+    <h1><span class="ico" aria-hidden="true">🧭</span><span class="t">Coaches & Families</span></h1>
+    <p>The essentials from the 2026–27 VASO Division A Handbook: dates, time conflicts, tournament-day rules, awards, and appeals. The official handbook on the VASO website is the final word.</p>
+    <div class="badges"><span class="badge acc">Handbook summary</span><span class="badge">Last checked: handbook updated Sept 5, 2026</span></div>
+  </header>
+  <div class="topic-grid" style="grid-template-columns:1fr">{''.join(secs)}</div>
 </main>
 """
     out += foot("")
@@ -476,6 +527,7 @@ def validate():
 def main():
     validate()
     write("index.html", landing())
+    write("coaches.html", coaches_page())
     for e in ALL:
         write(f"{e['slug']}.html", build_page(e) if e["kind"] == "build" else written_page(e))
         write(test_file(e), test_page(e))

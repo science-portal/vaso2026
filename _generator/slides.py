@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from build import ALL, SEASON, MANUAL, esc, md, eye_label, slides_file  # noqa: E402
+import data_handbook as HB  # noqa: E402
 
 FONT_CSS = ""
 args = sys.argv[1:]
@@ -149,6 +150,19 @@ def deck(e):
             rows = "".join(f"<tr><td>{md(a)}</td><td>{md(b)}</td><td>{md(c)}</td></tr>" for a, b, c in e["score_rows"])
             notes = box("note", "Note on the manual", ul(e["rules_notes"])) if e["rules_notes"] else ""
             slides.append(S(e, "Scoring", "Scoring", f'<table><tr><th>Part</th><th>Calculation</th><th>Notes</th></tr>{rows}</table><div style="height:14px"></div>{notes}', 0, t))
+
+    sched = []
+    if e["kind"] == "build":
+        sched.append(HB.BUILD_SLOT_NOTE)
+    elif e["slug"] in HB.SLUG_CONFLICT:
+        sched.append(f"**{e['name']}** runs at the **same time as {HB.SLUG_CONFLICT[e['slug']]}** — pick one.")
+    if e["grade"] == "3rd":
+        sched.append(HB.THIRD_GRADE_NOTE)
+    sched.append("Check in 5–10 minutes early. Once the door closes, late students can't enter.")
+    eye = {"impact": ["Bring **ANSI Z87+ impact-rated safety glasses** — worn the whole time. Regular eyeglasses don't count.", "No eye protection = no-show score."],
+           "splash": ["Bring **indirect-vent splash goggles marked Z87+** — they meet both the impact and splash rules.", "The event text says Z87+ glasses; its picture and the Materials Overview say indirect-vent goggles — Z87+ goggles cover both."],
+           None: ["No safety equipment is required for this event."]}[e["eye"]]
+    slides.append(S(e, "Schedule & Safety", "Tournament day", f'<div class="g2">{box("note", "Scheduling (Division A Handbook)", ul(sched))}{box("gold", "Eye protection", ul(eye))}</div>', 0, t))
 
     for title, rows in e["topics"]:
         icon, _, name = title.partition(" ")
