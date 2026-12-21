@@ -163,7 +163,7 @@ def home():
     if "coaches" in GFILES:
         h += f'<p><b>🧭 Coaches & families:</b> see the <b>Coaches & Families</b> page, or open the <a href="{DOC_URL.format(GFILES["coaches"][1])}">printable guide</a> (Google Docs).</p>'
     h += "<h2>✅ Know Before You Go</h2>"
-    h += "<h3>🥽 Eye protection</h3>" + ul(["**Every build event:** ANSI **Z87+** impact-rated safety glasses (the mark must be on them).", "**Super Sleuths:** **indirect-vent chemical splash goggles** (Category C).", "Regular eyeglasses and face shields don't count. Teams bring their own — no eyewear, no competing."])
+    h += "<h3>🥽 Eye protection</h3>" + ul(["**Every build event:** ANSI **Z87+** impact-rated safety glasses (the mark must be on them).", "**Super Sleuths:** **indirect-vent chemical splash goggles marked Z87+** (they meet both the impact and splash rules).", "Regular eyeglasses and face shields don't count. Teams bring their own — no eyewear, no competing."])
     h += "<h3>🧮 Calculators</h3>" + p("Only **Class I** calculators are allowed in Division A: basic 4- or 5-function (add, subtract, multiply, divide, square root). No scientific or graphing calculators.")
     h += "<h3>👥 Teams</h3>" + ul(["Up to **15 students** per team, grades 3–5.", "Most events: **2 students**. Picture This & Codebusters: **3**.", "Schools with several teams send students per team number — teams may not mix."])
     h += f"<p><i>Unofficial student study portal. Everything follows the {MANUAL}; the official manual is the final word. Official site: <a href=\"https://www.virginiaso.org/div-a\">VASO Division A</a>.</i></p>"
