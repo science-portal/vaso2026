@@ -100,6 +100,8 @@ python3 _generator/slides.py       # slide PDFs (needs: pip install playwright +
 
 ## Google Site version (vaso.projects@gmail.com)
 
+**Live Google Site:** https://sites.google.com/view/vaso2027
+
 A native Google Sites copy of the 2026–27 portal lives in the **vaso.projects@gmail.com** account:
 
 - **Site:** "VA Division A Science Olympiad" in Google Sites, with a Home page, a Build Events section (10 pages), and a Written Events section (10 pages). It stays a private draft until it's published.
