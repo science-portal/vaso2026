@@ -40,12 +40,24 @@ def topics(e):
     return out
 
 
+LINKS = {}
+_lf = os.path.join(OUT, "links.txt")
+if os.path.exists(_lf):
+    for line in open(_lf):
+        slug, form, drive = line.split()
+        LINKS[slug] = (f"https://docs.google.com/forms/d/e/{form}/viewform", f"https://drive.google.com/file/d/{drive}/view")
+FOLDER_URL = "https://drive.google.com/drive/folders/13LQ4PN0q5cTcJodx9mB1MSso9Bd85JOe"
+
+
 def event(e):
     kind = "Build Event" if e["kind"] == "build" else "Written Event"
     facts = [kind, "3rd grade only" if e["grade"] == "3rd" else "Grades 3–5", f'{e["team"]} students per team', f'{e["minutes"]}-minute session']
     if e["eye"]:
         facts.append(eye_label(e))
     h = p(e["hero"]) + f"<p><b>{' · '.join(esc(f) for f in facts)}</b></p>"
+    if e["slug"] in LINKS:
+        q, sl = LINKS[e["slug"]]
+        h += f'<p><b>✏️ <a href="{q}">Take the Practice Test</a></b> (Google Forms quiz · 25 questions · instant score) &nbsp;·&nbsp; <b>📚 <a href="{sl}">Open the Study Slides</a></b> (PDF)</p>'
     h += "<h2>Overview</h2>" + p(e["challenge"])
     if e["kind"] == "build":
         h += "<p>" + " · ".join(f"<b>{esc(v)}</b> {esc(l.lower())}" for v, l in e["stats"]) + "</p>"
@@ -111,6 +123,7 @@ def home():
     h += "<h2>📝 Written Events</h2>" + p("Scheduled · 30 minutes · tests, stations & labs · no notes allowed")
     h += "<ul>" + "".join(f"<li>{e['icon']} <b>{esc(e['name'])}</b>{' (3rd grade)' if e['grade']=='3rd' else ''} — {esc(e['card'])}</li>" for e in WRITTEN)
     h += "".join(f"<li>{c['icon']} <b>{esc(c['name'])}</b> — <i>coming soon</i></li>" for c in COMING_SOON) + "</ul>"
+    h += f'<p><b>📂 <a href="{FOLDER_URL}">All study slides and practice tests (Google Drive folder)</a></b></p>'
     h += "<h2>✅ Know Before You Go</h2>"
     h += "<h3>🥽 Eye protection</h3>" + ul(["**Every build event:** ANSI **Z87+** impact-rated safety glasses (the mark must be on them).", "**Super Sleuths:** **indirect-vent chemical splash goggles** (Category C).", "Regular eyeglasses and face shields don't count. Teams bring their own — no eyewear, no competing."])
     h += "<h3>🧮 Calculators</h3>" + p("Only **Class I** calculators are allowed in Division A: basic 4- or 5-function (add, subtract, multiply, divide, square root). No scientific or graphing calculators.")
