@@ -45,6 +45,7 @@ function quiz_(ev, dir) {
   var form;
   if (it.hasNext()) {
     form = FormApp.openById(it.next().getId());
+    if (form.getItems().length === ev.questions.length + 4) return links_(form); // already complete
     form.getItems().forEach(function (i) { form.deleteItem(i); });
   } else {
     form = FormApp.create(title);
@@ -73,5 +74,9 @@ function quiz_(ev, dir) {
   });
   try { if (form.setPublished) form.setPublished(true); } catch (e) {}
   form.setAcceptingResponses(true);
+  return links_(form);
+}
+
+function links_(form) {
   return { id: form.getId(), url: form.getPublishedUrl(), edit: form.getEditUrl() };
 }
