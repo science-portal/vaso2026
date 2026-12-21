@@ -150,3 +150,28 @@ function convert_(src, srcMime, target, name, dir) {
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   return file.getId();
 }
+
+/** verifyAll(): checks every Slides/Doc is shared view-only by link and sits in the folder, every quiz Form is
+ *  NOT shared, accepts responses, and lives in the folder; and that the Site and this script are in the folder. */
+function verifyAll() {
+  var root = getFolder_(DriveApp.getRootFolder(), FOLDER);
+  var inRoot = function (f) { var p = f.getParents(); while (p.hasNext()) { var x = p.next(); if (x.getId() === root.getId()) return true; var q = x.getParents(); while (q.hasNext()) if (q.next().getId() === root.getId()) return true; } return false; };
+  var bad = [], n = 0;
+  var lines = UrlFetchApp.fetch(RAW + '_generator/google_sites/gfiles.txt').getContentText().trim().split('\n');
+  lines.forEach(function (l) {
+    l.split('|').slice(1).filter(String).forEach(function (id) {
+      var f = DriveApp.getFileById(id); n++;
+      if (f.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK || f.getSharingPermission() !== DriveApp.Permission.VIEW) bad.push('sharing ' + f.getName());
+      if (!inRoot(f)) bad.push('folder ' + f.getName());
+    });
+  });
+  var forms = getFolder_(root, 'Practice Tests').getFiles(), nf = 0;
+  while (forms.hasNext()) {
+    var ff = forms.next(); nf++;
+    if (ff.getSharingAccess() !== DriveApp.Access.PRIVATE) bad.push('form shared ' + ff.getName());
+    var fm = FormApp.openById(ff.getId());
+    if (!fm.isAcceptingResponses() || !fm.isQuiz()) bad.push('form closed ' + ff.getName());
+  }
+  [SITE_FILE_ID, ScriptApp.getScriptId()].forEach(function (id) { if (!inRoot(DriveApp.getFileById(id))) bad.push('not in folder ' + id); });
+  Logger.log('VERIFY files=' + n + ' forms=' + nf + ' problems=' + bad.length + ' ' + bad.join('; '));
+}
