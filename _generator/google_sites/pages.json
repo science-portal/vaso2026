@@ -1,0 +1,126 @@
+[
+ {
+  "slug": "home",
+  "title": "Home"
+ },
+ {
+  "slug": "balloon",
+  "title": "Balloon Racer",
+  "kind": "build",
+  "icon": "🎈"
+ },
+ {
+  "slug": "truss",
+  "title": "Truss Bridge",
+  "kind": "build",
+  "icon": "🌉"
+ },
+ {
+  "slug": "lander",
+  "title": "Astronaut Lander",
+  "kind": "build",
+  "icon": "🚀"
+ },
+ {
+  "slug": "bungee",
+  "title": "Bungee Drop",
+  "kind": "build",
+  "icon": "🪢"
+ },
+ {
+  "slug": "glider",
+  "title": "Glider",
+  "kind": "build",
+  "icon": "🛩️"
+ },
+ {
+  "slug": "hovercraft",
+  "title": "Hovercraft",
+  "kind": "build",
+  "icon": "🛸"
+ },
+ {
+  "slug": "hydraulics",
+  "title": "Hydraulics",
+  "kind": "build",
+  "icon": "💧"
+ },
+ {
+  "slug": "helicopter",
+  "title": "Rubber Band Helicopter",
+  "kind": "build",
+  "icon": "🚁"
+ },
+ {
+  "slug": "sailcar",
+  "title": "Sail Car",
+  "kind": "build",
+  "icon": "⛵"
+ },
+ {
+  "slug": "tower",
+  "title": "Tower Building",
+  "kind": "build",
+  "icon": "🗼"
+ },
+ {
+  "slug": "biomes",
+  "title": "Biomes",
+  "kind": "written",
+  "icon": "🌳"
+ },
+ {
+  "slug": "humanbody",
+  "title": "Human Body",
+  "kind": "written",
+  "icon": "🫀"
+ },
+ {
+  "slug": "anatomy",
+  "title": "Anatomy — Digestive System",
+  "kind": "written",
+  "icon": "🍎"
+ },
+ {
+  "slug": "astronomy",
+  "title": "Astronomy — Stellar Evolution",
+  "kind": "written",
+  "icon": "⭐"
+ },
+ {
+  "slug": "energy",
+  "title": "Energy",
+  "kind": "written",
+  "icon": "⚡"
+ },
+ {
+  "slug": "genetics",
+  "title": "Genetics",
+  "kind": "written",
+  "icon": "🧬"
+ },
+ {
+  "slug": "optics",
+  "title": "Optics",
+  "kind": "written",
+  "icon": "🔦"
+ },
+ {
+  "slug": "periodic",
+  "title": "Periodic Table",
+  "kind": "written",
+  "icon": "⚗️"
+ },
+ {
+  "slug": "roadscholar",
+  "title": "Road Scholar",
+  "kind": "written",
+  "icon": "🗺️"
+ },
+ {
+  "slug": "sleuths",
+  "title": "Super Sleuths",
+  "kind": "written",
+  "icon": "🔍"
+ }
+]
