@@ -133,3 +133,31 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def quiz_data():
+    """Quiz JSON for the Apps Script that builds Google Forms. Fill-in questions become multiple choice
+    (correct answer + the test's other fill-in answers as choices) so Forms can grade them automatically."""
+    from build import shuffled_mc, slides_file
+    import random
+    out = []
+    for e in ALL:
+        t = e["test"]
+        qs = []
+        for q, opts, a in shuffled_mc(e):
+            qs.append({"type": "mc", "q": q, "choices": opts, "answer": a})
+        for s, a in t["tf"]:
+            qs.append({"type": "tf", "q": s, "choices": ["True", "False"], "answer": 0 if a else 1})
+        answers = list(dict.fromkeys(acc[0] for _, acc in t["fill"]))
+        for i, (s, acc) in enumerate(t["fill"]):
+            opts = answers[:]
+            random.Random(e["slug"] + s).shuffle(opts)
+            qs.append({"type": "fill", "q": s.replace("____", "_______"), "choices": opts, "answer": opts.index(acc[0])})
+        out.append({"slug": e["slug"], "name": e["name"], "icon": e["icon"], "kind": e["kind"],
+                    "slides": slides_file(e), "questions": qs})
+    return out
+
+
+if __name__ == "__main__":
+    json.dump(quiz_data(), open(os.path.join(OUT, "quizzes.json"), "w"), ensure_ascii=False)
+    print("quizzes.json written")
