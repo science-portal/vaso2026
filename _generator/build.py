@@ -275,8 +275,26 @@ def vocab_html(e):
 <div class="divider"></div><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Term</th><th>Definition</th></tr></thead><tbody>{rows}</tbody></table></div>"""
 
 
+GFILES = {}
+_gf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "google_sites", "gfiles.txt")
+if os.path.exists(_gf):
+    for _l in open(_gf):
+        _p = _l.strip().split("|")
+        if len(_p) == 3:
+            GFILES[_p[0]] = _p[1:]
+
+
+def google_res(e):
+    if e["slug"] not in GFILES:
+        return ""
+    gs, gd = GFILES[e["slug"]]
+    return f"""
+  <a class="res" href="https://docs.google.com/presentation/d/{gs}/view" target="_blank" rel="noopener"><span class="e">📊</span><h4>Google Slides</h4><p>The same study deck in Google Slides — make a copy to edit it for your team.</p><span class="go">Open in Slides ↗</span></a>
+  <a class="res" href="https://docs.google.com/document/d/{gd}/view" target="_blank" rel="noopener"><span class="e">📄</span><h4>Printable Study Guide</h4><p>Everything on this page as a Google Doc — print it or make a copy to add notes.</p><span class="go">Open in Docs ↗</span></a>"""
+
+
 def resources_html(e, prefix=""):
-    return f"""<div class="res-grid">
+    return f"""<div class="res-grid">{google_res(e)}
   <a class="res" href="{slides_file(e)}" target="_blank" rel="noopener"><span class="e">📚</span><h4>Study Slides (PDF)</h4><p>Rules, scoring, every study-guide topic, vocabulary, and tips — great for team practice or printing.</p><span class="go">Open PDF ↗</span></a>
   <a class="res" href="{test_file(e)}"><span class="e">✏️</span><h4>Practice Test</h4><p>{len(e['test']['mc'])+len(e['test']['tf'])+len(e['test']['fill'])} auto-graded questions: multiple choice, true/false, and fill-in-the-blank. Instant feedback.</p><span class="go">Take test →</span></a>
   <a class="res" href="#vocab" data-goto="vocab"><span class="e">🃏</span><h4>Flashcards</h4><p>{len(e['vocab'])} key terms as flip cards with a search box.</p><span class="go">Study terms →</span></a>
@@ -439,6 +457,7 @@ def coaches_page():
     <h1><span class="ico" aria-hidden="true">🧭</span><span class="t">Coaches & Families</span></h1>
     <p>The essentials from the 2026–27 VASO Division A Handbook: dates, time conflicts, tournament-day rules, awards, and appeals. The official handbook on the VASO website is the final word.</p>
     <div class="badges"><span class="badge acc">Handbook summary</span><span class="badge">Last checked: handbook updated Sept 5, 2026</span></div>
+    {('<div class="quick"><a class="btn primary" href="https://docs.google.com/document/d/' + GFILES['coaches'][1] + '/view" target="_blank" rel="noopener">📄 Printable guide (Google Docs) ↗</a></div>') if 'coaches' in GFILES else ''}
   </header>
   <div class="topic-grid" style="grid-template-columns:1fr">{''.join(secs)}</div>
 </main>

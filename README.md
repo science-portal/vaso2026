@@ -117,3 +117,11 @@ Settings → Pages → branch `main`, folder `/ (root)`. The site goes live at `
 
 - [VASO Division A](https://www.virginiaso.org/div-a)
 - [Science Olympiad national](https://www.soinc.org)
+
+### Google Slides & Google Docs
+
+`_generator/decks.js` (PowerPoint decks) and `_generator/guides.js` (Word study guides) build the editable files in
+`_generator/google_sites/office/` from `python3 _generator/export_json.py /tmp/events.json`. The Apps Script function
+`buildGoogleFiles()` in `Code.gs` converts them to Google Slides and Google Docs in the Drive folder
+(`Study Slides` / `Study Guides`), shares them view-only, and moves the Google Site and script into the same folder.
+Their IDs are kept in `_generator/google_sites/gfiles.txt`, which both the website and the Google Site fragments read.

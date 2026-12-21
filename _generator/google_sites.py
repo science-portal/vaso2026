@@ -9,6 +9,7 @@ import os, sys, re, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from build import ALL, BUILD, WRITTEN, COMING_SOON, SEASON, MANUAL, esc, md, eye_label  # noqa: E402
+import data_handbook as HB  # noqa: E402
 
 OUT = os.path.join(HERE, "google_sites")
 
@@ -29,7 +30,7 @@ def safety(e):
     if e["eye"] == "impact":
         return ul(["Bring **ANSI Z87+ impact-rated safety glasses** (the Z87+ mark must be on them).", "Regular eyeglasses are **not** safety rated.", "No eye protection → you may try to get some (no extra time); if you can't, you get a **no-show score**."])
     if e["eye"] == "splash":
-        return ul(["Bring **indirect-vent chemical splash goggles** (Category C, marked Z87). Regular safety glasses are NOT enough.", "Goggles must seal around the eyes; if you can see straight through the vents, they're not indirect-vent.", "No goggles → **no-show score**."])
+        return ul(["Bring **indirect-vent chemical splash goggles marked Z87+** — they meet both the impact (Category B) and splash (Category C) rules.", "The event text lists Z87+ glasses, but its picture and the Materials Overview call for indirect-vent goggles, so goggles are the safe choice.", "Goggles must seal around the eyes; if you can see straight through the vents, they're not indirect-vent.", "No eye protection → **no-show score**."])
     return ""
 
 
@@ -46,6 +47,32 @@ if os.path.exists(_lf):
     for line in open(_lf):
         slug, form, drive = line.split()
         LINKS[slug] = (f"https://docs.google.com/forms/d/e/{form}/viewform", f"https://drive.google.com/file/d/{drive}/view")
+GFILES = {}
+_gf = os.path.join(OUT, "gfiles.txt")
+if os.path.exists(_gf):
+    for line in open(_gf):
+        parts = line.strip().split("|")
+        if len(parts) == 3:
+            GFILES[parts[0]] = (parts[1], parts[2])
+SLIDES_URL = "https://docs.google.com/presentation/d/{}/view"
+DOC_URL = "https://docs.google.com/document/d/{}/view"
+
+
+def schedule(e):
+    items = []
+    if e["kind"] == "build":
+        items.append(HB.BUILD_SLOT_NOTE)
+    elif e["slug"] in HB.SLUG_CONFLICT:
+        items.append(f"**{e['name']}** is held at the **same time as {HB.SLUG_CONFLICT[e['slug']]}** — a student can do one or the other, not both.")
+        items.append("Written tests are 30 minutes at fixed times. All teams from the same school take this test at the same time.")
+    else:
+        items.append("Written tests are 30 minutes at fixed times. All teams from the same school take this test at the same time.")
+    if e["grade"] == "3rd":
+        items.append(HB.THIRD_GRADE_NOTE)
+    items.append("Check in 5–10 minutes early — once the door closes, late students can't enter.")
+    return "<h3>⏰ Scheduling (from the Division A Handbook)</h3>" + ul(items)
+
+
 FOLDER_URL = "https://drive.google.com/drive/folders/13LQ4PN0q5cTcJodx9mB1MSso9Bd85JOe"
 
 
@@ -57,10 +84,17 @@ def event(e):
     h = p(e["hero"]) + f"<p><b>{' · '.join(esc(f) for f in facts)}</b></p>"
     if e["slug"] in LINKS:
         q, sl = LINKS[e["slug"]]
-        h += f'<p><b>✏️ <a href="{q}">Take the Practice Test</a></b> (Google Forms quiz · 25 questions · instant score) &nbsp;·&nbsp; <b>📚 <a href="{sl}">Open the Study Slides</a></b> (PDF)</p>'
+        links = [f'<b>✏️ <a href="{q}">Take the Practice Test</a></b> (Google Forms quiz · 25 questions · instant score)']
+        if e["slug"] in GFILES:
+            gs, gd = GFILES[e["slug"]]
+            links += [f'<b>📊 <a href="{SLIDES_URL.format(gs)}">Study Slides</a></b> (Google Slides)', f'<b>📄 <a href="{DOC_URL.format(gd)}">Printable Study Guide</a></b> (Google Docs)']
+        else:
+            links.append(f'<b>📚 <a href="{sl}">Open the Study Slides</a></b> (PDF)')
+        h += "<p>" + " &nbsp;·&nbsp; ".join(links) + "</p>"
     h += "<h2>Overview</h2>" + p(e["challenge"])
     if e["kind"] == "build":
         h += "<p>" + " · ".join(f"<b>{esc(v)}</b> {esc(l.lower())}" for v, l in e["stats"]) + "</p>"
+    h += schedule(e)
     if e["eye"]:
         h += "<h3>⚠️ Safety — required to compete</h3>" + safety(e)
     if e["kind"] == "build":
@@ -123,7 +157,11 @@ def home():
     h += "<h2>📝 Written Events</h2>" + p("Scheduled · 30 minutes · tests, stations & labs · no notes allowed")
     h += "<ul>" + "".join(f"<li>{e['icon']} <b>{esc(e['name'])}</b>{' (3rd grade)' if e['grade']=='3rd' else ''} — {esc(e['card'])}</li>" for e in WRITTEN)
     h += "".join(f"<li>{c['icon']} <b>{esc(c['name'])}</b> — <i>coming soon</i></li>" for c in COMING_SOON) + "</ul>"
-    h += "<p><b>✏️ Every event page has a free, auto-graded Google Forms practice test and a study-slide PDF.</b></p>"
+    h += "<p><b>✏️ Every event page has a free, auto-graded Google Forms practice test, Google Slides study deck and a printable Google Docs study guide.</b></p>"
+    h += "<h2>⏰ Written-Event Time Conflicts</h2>" + p("These pairs run **at the same time** — a student picks one:") + ul([f"**{a}** ⟷ **{b}**" for a, b in HB.CONFLICT_PAIRS])
+    h += p("Build events use one-hour slots that overlap two written sessions. Finishing early does not let a student join a written event already under way.")
+    if "coaches" in GFILES:
+        h += f'<p><b>🧭 Coaches & families:</b> see the <b>Coaches & Families</b> page, or open the <a href="{DOC_URL.format(GFILES["coaches"][1])}">printable guide</a> (Google Docs).</p>'
     h += "<h2>✅ Know Before You Go</h2>"
     h += "<h3>🥽 Eye protection</h3>" + ul(["**Every build event:** ANSI **Z87+** impact-rated safety glasses (the mark must be on them).", "**Super Sleuths:** **indirect-vent chemical splash goggles** (Category C).", "Regular eyeglasses and face shields don't count. Teams bring their own — no eyewear, no competing."])
     h += "<h3>🧮 Calculators</h3>" + p("Only **Class I** calculators are allowed in Division A: basic 4- or 5-function (add, subtract, multiply, divide, square root). No scientific or graphing calculators.")
@@ -132,8 +170,18 @@ def home():
     return h
 
 
+def coaches():
+    h = p(f"A summary of the {SEASON} VA Division A Handbook. The official handbook on the VASO website is the final word.")
+    if "coaches" in GFILES:
+        h += f'<p><b>📄 <a href="{DOC_URL.format(GFILES["coaches"][1])}">Open the printable Coaches & Families Guide</a></b> (Google Docs)</p>'
+    for title, items in HB.GUIDE:
+        h += f"<h2>{esc(title)}</h2>" + ul(items)
+    return h
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    open(os.path.join(OUT, "coaches.html"), "w").write(coaches())
     pages = [{"slug": "home", "title": "Home"}]
     open(os.path.join(OUT, "home.html"), "w").write(home())
     for e in ALL:
