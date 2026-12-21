@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VA Division A — Science Olympiad 2025–2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Exo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Space Grotesk',sans-serif;background:#080D1A;color:#CBD8E8;min-height:100vh;overflow-x:hidden;}
+a{text-decoration:none;}
+
+/* ── Background glow ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 20%,rgba(0,180,255,.06) 0%,transparent 50%),
+    radial-gradient(ellipse at 85% 70%,rgba(123,94,167,.05) 0%,transparent 45%),
+    radial-gradient(ellipse at 50% 95%,rgba(0,180,255,.04) 0%,transparent 40%);
+}
+
+/* ── Shared nav (matches all project pages) ── */
+.gnav{position:sticky;top:0;z-index:300;background:rgba(8,8,24,.97);border-bottom:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);}
+.gnav-inner{display:flex;align-items:center;max-width:1100px;margin:0 auto;padding:0 24px;height:54px;gap:6px;}
+.gnav-logo{font-size:14px;font-weight:700;color:rgba(255,255,255,.9);flex-shrink:0;padding:0 12px 0 0;border-right:1px solid rgba(255,255,255,.1);margin-right:4px;text-decoration:none;}
+.gnav-logo span{color:rgba(255,255,255,.5);}
+.gnav-links{display:flex;gap:2px;flex:1;align-items:center;}
+/* top-level nav items */
+.gnav-item{position:relative;}
+.gnav-link{padding:6px 12px;border-radius:7px;font-size:13px;font-weight:600;color:rgba(200,216,232,.65);white-space:nowrap;text-decoration:none;transition:all .15s;display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;}
+.gnav-link:hover{background:rgba(255,255,255,.07);color:#fff;}
+.gnav-link.active{background:rgba(255,255,255,.1);color:#fff;}
+.gnav-link .caret{font-size:9px;opacity:.5;transition:transform .2s;}
+.gnav-item.open .caret{transform:rotate(180deg);opacity:.9;}
+/* dropdown panel */
+.gnav-drop{display:none;position:absolute;top:calc(100% + 6px);left:0;background:rgba(10,14,30,.98);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px;min-width:220px;box-shadow:0 16px 40px rgba(0,0,0,.5);backdrop-filter:blur(16px);z-index:400;}
+.gnav-item.open .gnav-drop{display:block;}
+.gnav-drop a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:600;color:rgba(200,216,232,.7);text-decoration:none;transition:all .15s;white-space:nowrap;}
+.gnav-drop a:hover{background:rgba(255,255,255,.07);color:#fff;}
+.gnav-drop a .drop-icon{font-size:1.1rem;width:22px;text-align:center;flex-shrink:0;}
+.gnav-drop-label{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(200,216,232,.3);padding:4px 12px 6px;margin-top:2px;}
+.gnav-drop hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin:6px 0;}
+.gnav-burger{display:none;background:none;border:none;color:rgba(255,255,255,.7);font-size:20px;cursor:pointer;padding:4px;}
+/* mobile nav */
+.gnav-mobile{display:none;flex-direction:column;border-top:1px solid rgba(255,255,255,.08);}
+.gnav-mobile.open{display:flex;}
+.gnav-mlink{padding:12px 20px;font-size:13px;font-weight:600;color:rgba(200,216,232,.7);border-bottom:1px solid rgba(255,255,255,.05);text-decoration:none;}
+.gnav-mlink.active{color:#fff;background:rgba(255,255,255,.06);}
+.gnav-msection{padding:8px 20px 4px;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(200,216,232,.3);}
+#theme-toggle{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:rgba(255,255,255,.75);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;line-height:1;}
+#theme-toggle:hover{background:rgba(255,255,255,.14);}
+body.light-mode #theme-toggle{border-color:rgba(0,0,0,.15)!important;background:rgba(0,0,0,.06)!important;color:rgba(0,0,0,.6)!important;}
+body.light-mode .gnav{background:rgba(255,255,255,.97)!important;border-bottom-color:rgba(0,0,0,.1)!important;}
+body.light-mode .gnav-logo{color:#0D1F30!important;}
+body.light-mode .gnav-link{color:rgba(13,31,48,.6)!important;}
+body.light-mode .gnav-link:hover{background:rgba(0,0,0,.05)!important;color:#0D1F30!important;}
+body.light-mode .gnav-link.active{background:rgba(0,0,0,.08)!important;color:#0D1F30!important;}
+body.light-mode .gnav-drop{background:rgba(250,251,255,.99)!important;border-color:rgba(0,0,0,.1)!important;box-shadow:0 16px 40px rgba(0,0,0,.12)!important;}
+body.light-mode .gnav-drop a{color:rgba(13,31,48,.65)!important;}
+body.light-mode .gnav-drop a:hover{background:rgba(0,0,0,.05)!important;color:#0D1F30!important;}
+body.light-mode .gnav-drop-label{color:rgba(13,31,48,.3)!important;}
+body.light-mode .gnav-drop hr{border-top-color:rgba(0,0,0,.07)!important;}
+body.light-mode .gnav-mobile{background:#fff!important;}
+body.light-mode .gnav-mlink{color:rgba(13,31,48,.65)!important;}
+body.light-mode .gnav-mlink.active{color:#0D1F30!important;background:rgba(0,0,0,.05)!important;}
+body.light-mode .gnav-msection{color:rgba(13,31,48,.3)!important;}
+@media(max-width:680px){.gnav-links{display:none;}.gnav-burger{display:block;}}
+
+/* ── Page wrapper ── */
+.page{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 24px 80px;}
+
+/* ── Hero ── */
+.hero{padding:72px 0 56px;}
+@media(max-width:780px){.hero{padding:48px 0 36px;}}
+.hero-eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#18C5D9;margin-bottom:18px;opacity:.85;}
+.hero h1{font-family:'Exo 2',sans-serif;font-size:clamp(2.6rem,6vw,4.2rem);font-weight:800;color:#fff;line-height:1.05;margin-bottom:18px;}
+.hero h1 em{font-style:normal;color:#18C5D9;display:block;}
+.hero-sub{font-size:1.05rem;color:rgba(192,204,224,.7);line-height:1.75;max-width:480px;margin-bottom:28px;}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{display:inline-block;padding:12px 28px;border-radius:10px;background:#18C5D9;color:#030D12;font-weight:700;font-size:.9rem;transition:all .2s;}
+.btn-primary:hover{background:#0FA8BF;transform:translateY(-1px);}
+.btn-secondary{display:inline-block;padding:12px 28px;border-radius:10px;border:1.5px solid rgba(255,255,255,.15);color:rgba(192,204,224,.7);font-weight:600;font-size:.9rem;transition:all .2s;}
+.btn-secondary:hover{border-color:rgba(255,255,255,.35);color:#fff;}
+
+/* ── Stats panel ── */
+.stats-panel{background:#0C1326;border:1px solid rgba(0,180,255,.15);border-radius:16px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px;min-width:260px;}
+@media(max-width:780px){.stats-panel{grid-template-columns:repeat(4,1fr);min-width:0;}}
+.stat-item{text-align:center;}
+.stat-num{font-family:'Exo 2',sans-serif;font-size:2.4rem;font-weight:800;line-height:1;display:block;}
+.stat-lbl{font-size:11px;color:rgba(192,204,224,.45);margin-top:4px;letter-spacing:.06em;text-transform:uppercase;display:block;}
+.stat-div{grid-column:1/-1;height:1px;background:rgba(0,180,255,.12);}
+.stat-dates{grid-column:1/-1;font-size:.78rem;color:rgba(192,204,224,.5);line-height:1.9;}
+.stat-dates strong{color:#F4C430;}
+
+/* ── Season banner ── */
+.season-banner{background:rgba(0,180,255,.05);border:1px solid rgba(0,180,255,.15);border-left:4px solid #18C5D9;border-radius:0 12px 12px 0;padding:14px 20px;margin-bottom:40px;font-size:.9rem;color:rgba(192,204,224,.8);line-height:1.65;}
+.season-banner strong{color:#18C5D9;}
+
+/* ── Section headers ── */
+.sec-row{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.07);}
+.sec-title{font-family:'Exo 2',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;}
+.sec-pill{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;margin-left:auto;white-space:nowrap;}
+.sec-sub{font-size:.8rem;color:rgba(192,204,224,.4);letter-spacing:.06em;text-transform:uppercase;}
+
+/* ── Event cards grid ── */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-bottom:48px;}
+
+.ecard{display:block;background:#0C1326;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px;text-decoration:none;color:inherit;transition:all .22s;position:relative;overflow:hidden;}
+.ecard::after{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:transparent;transition:background .2s;border-radius:4px 0 0 4px;}
+.ecard:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.18);box-shadow:0 12px 36px rgba(0,0,0,.4);}
+.ecard:hover::after{background:var(--ecard-accent,#18C5D9);}
+
+/* accent color per event */
+.ecard-bridge  { --ecard-accent: #00B4FF; }
+.ecard-tower   { --ecard-accent: #F5A623; }
+.ecard-lander  { --ecard-accent: #7B5EA7; }
+.ecard-bungee  { --ecard-accent: #E05C40; }
+.ecard-ocean   { --ecard-accent: #18C5D9; }
+.ecard-data    { --ecard-accent: #4FC3F7; }
+.ecard-nervous { --ecard-accent: #7B5EA7; }
+.ecard-shock   { --ecard-accent: #F4C430; }
+.ecard-gravity { --ecard-accent: #00C853; }
+.ecard-castle  { --ecard-accent: #E05C40; }
+
+.ecard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px;}
+.ecard-icon{font-size:1.8rem;line-height:1;flex-shrink:0;}
+.ecard-tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+.etag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid;}
+.etag-build  {color:#F5A623;border-color:rgba(245,166,35,.3);background:rgba(245,166,35,.08);}
+.etag-written{color:#4FC3F7;border-color:rgba(79,195,247,.3);background:rgba(79,195,247,.08);}
+.etag-3rd    {color:#9b79c7;border-color:rgba(155,121,199,.3);background:rgba(155,121,199,.08);}
+.etag-guide  {color:#7BC67E;border-color:rgba(123,198,126,.3);background:rgba(123,198,126,.08);}
+
+.ecard-name{font-family:'Exo 2',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:7px;line-height:1.2;}
+.ecard-desc{font-size:.83rem;color:rgba(192,204,224,.6);line-height:1.6;margin-bottom:14px;}
+.ecard-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);}
+.ecard-meta{font-size:.72rem;color:rgba(192,204,224,.4);font-weight:600;letter-spacing:.04em;text-transform:uppercase;}
+.ecard-arrow{font-size:.75rem;font-weight:700;color:var(--ecard-accent,#18C5D9);opacity:0;transition:opacity .2s;}
+.ecard:hover .ecard-arrow{opacity:1;}
+
+/* ── About section ── */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:20px;}
+.about-card{background:#0C1326;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px 24px;}
+.about-card h3{font-family:'Exo 2',sans-serif;font-size:1rem;font-weight:800;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.about-card p,.about-card li{font-size:.87rem;color:rgba(192,204,224,.65);line-height:1.7;}
+.about-card ul{padding-left:18px;display:flex;flex-direction:column;gap:5px;}
+.about-card li strong{color:rgba(255,255,255,.8);}
+.about-full{grid-column:1/-1;}
+
+/* scoring mini-cards */
+.scoring-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px;}
+.score-mini{border-radius:10px;padding:14px 16px;border:1px solid;}
+.score-mini-title{font-size:.8rem;font-weight:700;margin-bottom:6px;}
+.score-mini p{font-size:.82rem;line-height:1.6;opacity:.75;}
+
+/* ── Divider ── */
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);margin:16px 0 40px;}
+
+/* ── Footer ── */
+footer{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.07);padding:28px 24px;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+footer p{font-size:.78rem;color:rgba(192,204,224,.3);}
+footer a{color:rgba(0,180,255,.5);text-decoration:none;}
+footer a:hover{color:#18C5D9;}
+
+/* ── Light mode ── */
+body.light-mode{background:#EEF2F7 !important;color:#1A2A3A !important;}
+body.light-mode body::before{opacity:.3;}
+body.light-mode .gnav{background:rgba(255,255,255,.97)!important;border-bottom-color:rgba(0,0,0,.1)!important;}
+body.light-mode .gnav-logo{color:#0D1F30!important;}
+body.light-mode .gnav-logo span{color:rgba(13,31,48,.45)!important;}
+body.light-mode .gnav-link,.gnav-mlink{color:rgba(13,31,48,.55)!important;}
+body.light-mode .gnav-link:hover,.gnav-link.active{color:#0D1F30!important;}
+body.light-mode .gnav-mobile{background:#fff!important;}
+body.light-mode #theme-toggle{border-color:rgba(0,0,0,.15)!important;background:rgba(0,0,0,.05)!important;color:rgba(0,0,0,.6)!important;}
+body.light-mode .hero h1{color:#0D1F30!important;}
+body.light-mode .hero-sub{color:rgba(13,31,48,.65)!important;}
+body.light-mode .stats-panel{background:#fff!important;border-color:rgba(0,0,0,.1)!important;}
+body.light-mode .stat-num{color:#0D1F30!important;}
+body.light-mode .stat-lbl{color:rgba(13,31,48,.4)!important;}
+body.light-mode .stat-div{background:rgba(0,0,0,.08)!important;}
+body.light-mode .stat-dates{color:rgba(13,31,48,.5)!important;}
+body.light-mode .season-banner{background:rgba(0,180,255,.04)!important;border-color:rgba(0,180,255,.2)!important;}
+body.light-mode .sec-title{color:#0D1F30!important;}
+body.light-mode .sec-row{border-bottom-color:rgba(0,0,0,.08)!important;}
+body.light-mode .section-divider{background:linear-gradient(90deg,transparent,rgba(0,0,0,.08),transparent)!important;}
+body.light-mode .ecard{background:#fff!important;border-color:rgba(0,0,0,.09)!important;}
+body.light-mode .ecard:hover{border-color:rgba(0,0,0,.2)!important;}
+body.light-mode .ecard-name{color:#0D1F30!important;}
+body.light-mode .ecard-desc{color:rgba(13,31,48,.6)!important;}
+body.light-mode .ecard-meta{color:rgba(13,31,48,.4)!important;}
+body.light-mode .ecard-footer{border-top-color:rgba(0,0,0,.06)!important;}
+body.light-mode .about-card{background:#fff!important;border-color:rgba(0,0,0,.09)!important;}
+body.light-mode .about-card h3{color:#0D1F30!important;}
+body.light-mode .about-card p,.about-card li{color:rgba(13,31,48,.65)!important;}
+body.light-mode .score-mini{border-color:rgba(0,0,0,.1)!important;}
+body.light-mode .score-mini p{color:rgba(13,31,48,.65)!important;}
+body.light-mode footer{border-top-color:rgba(0,0,0,.08)!important;}
+body.light-mode footer p{color:rgba(13,31,48,.3)!important;}
+body.light-mode .btn-secondary{border-color:rgba(0,0,0,.15)!important;color:rgba(13,31,48,.6)!important;}
+body.light-mode .btn-secondary:hover{border-color:rgba(0,0,0,.3)!important;color:#0D1F30!important;}
+
+@media(max-width:520px){.page{padding:0 16px 60px;}.hero{padding:36px 0 28px;}.cards-grid{grid-template-columns:1fr;}}
+
+/* ── Global light-mode text readability ── */
+body.light-mode,
+body.light-mode .page,
+body.light-mode .tab-panel,
+body.light-mode .callout p,
+body.light-mode .callout li,
+body.light-mode .callout ul,
+body.light-mode .card p,
+body.light-mode .card li,
+body.light-mode .step-body p,
+body.light-mode .step-body li,
+body.light-mode .tip-card p,
+body.light-mode .mat-body p,
+body.light-mode .res-desc,
+body.light-mode .chk-text,
+body.light-mode .hero-sub,
+body.light-mode .ecard-desc,
+body.light-mode .about-card p,
+body.light-mode .about-card li,
+body.light-mode .shop-intro,
+body.light-mode .shop-tbl td,
+body.light-mode .stbl td,
+body.light-mode .truss-card p,
+body.light-mode .outline-subs li,
+body.light-mode .tab-btn,
+body.light-mode .sec-sub,
+body.light-mode .ecard-meta,
+body.light-mode .stat-dates,
+body.light-mode .hero-dates,
+body.light-mode .prog-meta,
+body.light-mode .shop-prog-label,
+body.light-mode .si-note,
+body.light-mode .si-dept,
+body.light-mode .mat-body p,
+body.light-mode .score-mini p { color: rgba(13,31,48,0.72) !important; }
+
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode h4,
+body.light-mode .hero h1,
+body.light-mode .sec-title,
+body.light-mode .section-title,
+body.light-mode .ecard-name,
+body.light-mode .res-title,
+body.light-mode .card h4,
+body.light-mode .step-body h4,
+body.light-mode .tip-card h4,
+body.light-mode .mat-body h4,
+body.light-mode .truss-name,
+body.light-mode .q-text,
+body.light-mode .fill-wrap,
+body.light-mode .test-header h2,
+body.light-mode #score-card h2,
+body.light-mode .si-name,
+body.light-mode .about-card h3,
+body.light-mode .stat-num,
+body.light-mode .gnav-logo { color: #0D1F30 !important; }
+
+body.light-mode .callout h4,
+body.light-mode .sec-hd h3,
+body.light-mode .section-heading { color: inherit !important; }
+
+body.light-mode .hero-eyebrow,
+body.light-mode .hero-ey,
+body.light-mode .hbadge,
+body.light-mode .hbadge-muted { color: rgba(13,31,48,0.55) !important;
+  background: rgba(0,0,0,.06) !important; border-color: rgba(0,0,0,.15) !important; }
+
+</style>
+<style>.yr-switch{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);margin-right:6px;flex-shrink:0}.yr-switch a{font:700 11px "Space Grotesk",sans-serif;letter-spacing:.04em;padding:4px 10px;border-radius:999px;color:rgba(200,216,232,.6);text-decoration:none}.yr-switch a:hover{color:#fff}.yr-switch a.on{background:rgba(255,255,255,.14);color:#fff}body.light-mode .yr-switch{background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.12)}body.light-mode .yr-switch a{color:rgba(13,31,48,.55)}body.light-mode .yr-switch a.on{background:rgba(0,0,0,.1);color:#0D1F30}.yr-banner{background:#F4C430;color:#1A1A2E;text-align:center;font:600 13px "Space Grotesk",sans-serif;padding:7px 12px}.yr-banner a{color:#1A1A2E;text-decoration:underline;font-weight:700}</style>
+</head>
+<body>
+<div class="yr-banner">You are viewing the archived 2025–2026 season. <a href="../index.html">Go to the 2026–2027 season →</a></div>
+
+
+<!-- ── NAV ── -->
+<nav class="gnav">
+  <div class="gnav-inner">
+    <a class="gnav-logo" href="index.html">⚗️ <span>VA Olympiad</span></a>
+    <div class="gnav-links">
+
+      <a class="gnav-link active" href="index.html">Home</a>
+
+      <!-- Build Events dropdown -->
+      <div class="gnav-item">
+        <button class="gnav-link" onclick="toggleDrop(this)">Build Events <span class="caret">▾</span></button>
+        <div class="gnav-drop">
+          <div class="gnav-drop-label">Build Events — ANSI Z87+ required</div>
+          <a href="bridge.html"><span class="drop-icon">🌉</span>Bridge Building</a>
+          <a href="tower.html"><span class="drop-icon">🏗️</span>Tower Building</a>
+          <a href="lander.html"><span class="drop-icon">🚀</span>Astronaut Lander</a>
+          <a href="bungee.html"><span class="drop-icon">🥚</span>Bungee Egg Drop</a>
+          <a href="gravity.html"><span class="drop-icon">🚗</span>Gravity Vehicle</a>
+          <a href="castle.html"><span class="drop-icon">🏰</span>Storm the Castle</a>
+        </div>
+      </div>
+
+      <!-- Written Events dropdown -->
+      <div class="gnav-item">
+        <button class="gnav-link" onclick="toggleDrop(this)">Written Events <span class="caret">▾</span></button>
+        <div class="gnav-drop">
+          <div class="gnav-drop-label">Written Events — 30 minutes</div>
+          <a href="ocean.html"><span class="drop-icon">🌊</span>Ocean Science</a>
+          <a href="data.html"><span class="drop-icon">📊</span>Data Investigations</a>
+          <a href="nervous.html"><span class="drop-icon">🧠</span>Nervous System</a>
+          <a href="shock.html"><span class="drop-icon">⚡</span>Shock Value</a>
+        </div>
+      </div>
+
+    </div>
+    <button class="gnav-burger" onclick="document.getElementById('gnav-mobile').classList.toggle('open')" aria-label="menu">☰</button>
+    <div class="yr-switch" role="group" aria-label="Season"><a href="index.html" class="on" aria-current="true">2026</a><a href="../index.html">2027</a></div>
+    <button id="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle theme">🌙</button>
+  </div>
+  <div class="gnav-mobile" id="gnav-mobile">
+    <a class="gnav-mlink active" href="index.html">Home</a>
+    <div class="gnav-msection">Build Events</div>
+    <a class="gnav-mlink" href="bridge.html">🌉 Bridge Building</a>
+    <a class="gnav-mlink" href="tower.html">🏗️ Tower Building</a>
+    <a class="gnav-mlink" href="lander.html">🚀 Astronaut Lander</a>
+    <a class="gnav-mlink" href="bungee.html">🥚 Bungee Egg Drop</a>
+    <a class="gnav-mlink" href="gravity.html">🚗 Gravity Vehicle</a>
+    <a class="gnav-mlink" href="castle.html">🏰 Storm the Castle</a>
+    <div class="gnav-msection">Written Events</div>
+    <a class="gnav-mlink" href="ocean.html">🌊 Ocean Science</a>
+    <a class="gnav-mlink" href="data.html">📊 Data Investigations</a>
+    <a class="gnav-mlink" href="nervous.html">🧠 Nervous System</a>
+    <a class="gnav-mlink" href="shock.html">⚡ Shock Value</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">Virginia Association of Science Olympiad &nbsp;·&nbsp; Division A</div>
+      <h1>Science Olympiad<em>Student Portal</em></h1>
+      <p class="hero-sub">Official study guides, practice tests, shopping lists, and build instructions for the 2025–2026 VA Division A Science Olympiad season.</p>
+      <div class="hero-cta">
+        <a href="#build-events" class="btn-primary">Build Events</a>
+        <a href="#written-events" class="btn-secondary">Written Events</a>
+        <a href="https://www.virginiaso.org/div-a" target="_blank" class="btn-secondary">VASO ↗</a>
+      </div>
+    </div>
+  </div>
+  <!-- ── BUILD EVENTS ── -->
+  <a id="build-events"></a>
+  <div class="sec-row">
+    <div>
+      <div class="sec-title">Build Events</div>
+      <div class="sec-sub">Coach scheduled · 45 minutes · ANSI Z87+ required</div>
+    </div>
+    <span class="sec-pill" style="color:#F5A623;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.25);">2 students per team</span>
+  </div>
+
+  <div class="cards-grid">
+
+    <a href="bridge.html" class="ecard ecard-bridge">
+      <div class="ecard-top">
+        <span class="ecard-icon">🌉</span>
+        <div class="ecard-tags"><span class="etag etag-build">Build</span><span class="etag etag-guide">Study Guide ✓</span></div>
+      </div>
+      <div class="ecard-name">Bridge Building</div>
+      <p class="ecard-desc">Build the tallest truss bridge from straws and tape to span 30 cm — holding 300g or 500g for 30 seconds. Written assessment on truss types and structural forces.</p>
+      <div class="ecard-footer">
+        <span class="ecard-meta">25 min build · Written test</span>
+        <a href="bridge.html#test" onclick="event.stopPropagation();" style="font-size:.72rem;font-weight:700;color:var(--ecard-accent);padding:2px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none;white-space:nowrap;" title="Go to practice test">✏️ Practice Test</a>
+      </div>
+    </a>
+
+    <a href="tower.html" class="ecard ecard-tower">
+      <div class="ecard-top">
+        <span class="ecard-icon">🗼</span>
+        <div class="ecard-tags"><span class="etag etag-build">Build</span><span class="etag etag-3rd">3rd Grade</span><span class="etag etag-guide">Study Guide ✓</span></div>
+      </div>
+      <div class="ecard-name">Tower Building</div>
+      <p class="ecard-desc">Build the tallest freestanding tower from 30 straws and 1 meter of tape that holds 300 grams for 20 seconds. Written assessment on tower types and stability.</p>
+      <div class="ecard-footer">
+        <span class="ecard-meta">25 min build · Written test</span>
+        <span class="ecard-arrow">Open →</span>
+      </div>
+    </a>
+
+    <a href="lander.html" class="ecard ecard-lander">
+      <div class="ecard-top">
+        <span class="ecard-icon">🚀</span>
+        <div class="ecard-tags"><span class="etag etag-build">Build</span><span class="etag etag-guide">Study Guide ✓</span></div>
+      </div>
+      <div class="ecard-name">Astronaut Lander</div>
+      <p class="ecard-desc">Build a landing device to protect a marshmallow astronaut in a paper cup capsule dropped from a stairwell. Score = flight time + written assessment on forces in space.</p>
+      <div class="ecard-footer">
+        <span class="ecard-meta">25 min build · Written test</span>
+        <span class="ecard-arrow">Open →</span>
+      </div>
+    </a>
+
+    <a href="bungee.html" class="ecard ecard-bungee">
+      <div class="ecard-top">
+        <span class="ecard-icon">🥚</span>
+        <div class="ecard-tags"><span class="etag etag-build">Build</span><span class="etag etag-guide">Study Guide ✓</span></div>
+      </div>
+      <div class="ecard-name">Bungee Egg Drop</div>
+      <p class="ecard-desc">Design a rubber band bungee to stop a raw egg as close as possible to the Artificial Horizon. Written assessment on conservation of energy, GPE, KE, and EPE.</p>
+      <div class="ecard-footer">
+        <span class="ecard-meta">25 min build · Written test</span>
+        <span class="ecard-arrow">Open →</span>
+      </div>
+    </a>
+
+  
+    <a href="gravity.html" class="ecard ecard-gravity">
+      <div class="ecard-top">
+        <span class="ecard-icon">🚗</span>
+        <div class="ecard-tags"><span class="etag etag-build">Build</span><span class="etag etag-guide">Study Guide ✓</span></div>
+      </div>
+      <div class="ecard-name">Gravity Vehicle</div>
+      <p class="ecard-desc">Build a K'nex wheeled vehicle powered by gravity down a 1-meter ramp that stops as close as possible to a 5.0-meter target. Written assessment on simple machines, gravity, and friction.</p>
+      <div class="ecard-footer">
+        <span class="ecard-meta">25 min build · Written test</span>
+        <span class="ecard-arrow">Open →</span>
+      </div>
+    </a>
+
+  
+    <a href="castle.html" class="ecard ecard-castle">
+      <div class="ecard-top">
+        <span class="ecard-icon">🏰</span>
+        <div class="ecard-tags"><span class="etag etag-build">Build</span><span class="etag etag-guide">Study Guide ✓</span></div>
+      </div>
+      <div class="ecard-name">Storm the Castle</div>
+      <p class="ecard-desc">Build a freestanding catapult from a mailing box, bamboo spoons, rubber bands, and tape. Launch a Dots candy piece to a target 150 cm away. Written assessment on catapult history and types.</p>
+      <div class="ecard-footer">
+        <span class="ecard-meta">30 min build · Written test</span>
+        <span class="ecard-arrow">Open →</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ── WRITTEN EVENTS ── -->
+  <a id="written-events"></a>
+  <div class="sec-row">
+    <div>
+      <div class="sec-title">Written Events</div>
+      <div class="sec-sub">On team schedule · 30 minutes · No safety gear required</div>
+    </div>
+    <span class="sec-pill" style="color:#4FC3F7;background:rgba(79,195,247,.1);border:1px solid rgba(79,195,247,.25);">2 students per team</span>
+  </div>
+
+  <div class="cards-grid">
+
+    <a href="ocean.html" class="ecard ecard-ocean">
+      <div class="ecard-top">
+        <span class="ecard-icon">🌊</span>
+        <div class="ecard-tags"><span class="etag etag-written">Written</span><span class="etag etag-3rd">3rd Grade</span><span class="etag etag-guide">Study Guide ✓</span></div>
+      </div>
+      <div class="ecard-name">Ocean Science</div>
+      <p class="ecard-desc">The 5 oceans, ocean zones, currents, bioluminescence, tides, food webs, coral reefs, climate change, and deep-sea exploration. Study slides + tests at two levels.</p>
+      <div class="ecard-footer">
+        <span class="ecard-meta">30 min · Written test</span>
+        <span class="ecard-arrow">Open →</span>
+      </div>
+    </a>
+
+    <a href="data.html" class="ecard ecard-data">
+      <div class="ecard-top">
+        <span class="ecard-icon">📊</span>
+        <div class="ecard-tags"><span class="etag etag-written">Written</span><span class="etag etag-guide">Study Guide ✓</span></div>
+      </div>
+      <div class="ecard-name">Data Investigations</div>
+      <p class="ecard-desc">Read and interpret data sets — graph types, mean/median/mode/range, variables, accuracy vs. precision, outliers, and drawing conclusions from experiments.</p>
+      <div class="ecard-footer">
+        <span class="ecard-meta">30 min · Calculator required</span>
+        <span class="ecard-arrow">Open →</span>
+      </div>
+    </a>
+
+    <a href="nervous.html" class="ecard ecard-nervous">
+      <div class="ecard-top">
+        <span class="ecard-icon">🧠</span>
+        <div class="ecard-tags"><span class="etag etag-written">Written</span><span class="etag etag-guide">Study Guide ✓</span></div>
+      </div>
+      <div class="ecard-name">Anatomy — Nervous System</div>
+      <p class="ecard-desc">Human nervous system with emphasis on brain function. Neurons, CNS vs PNS, somatic and autonomic systems, sensory organs, proprioception, and drug effects.</p>
+      <div class="ecard-footer">
+        <span class="ecard-meta">30 min · Written test</span>
+        <span class="ecard-arrow">Open →</span>
+      </div>
+    </a>
+
+    <a href="shock.html" class="ecard ecard-shock">
+      <div class="ecard-top">
+        <span class="ecard-icon">⚡</span>
+        <div class="ecard-tags"><span class="etag etag-written">Written</span><span class="etag etag-guide">Study Guide ✓</span></div>
+      </div>
+      <div class="ecard-name">Shock Value</div>
+      <p class="ecard-desc">Direct current circuits, Ohm's Law (V=IR), conductors and insulators, series and parallel circuits — plus build a working LED circuit on a breadboard.</p>
+      <div class="ecard-footer">
+        <span class="ecard-meta">30 min · Written + circuit build</span>
+        <span class="ecard-arrow">Open →</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ── ABOUT ── -->
+  <a id="about"></a>
+  <div class="sec-row" style="margin-bottom:24px;">
+    <div>
+      <div class="sec-title">About This Portal</div>
+    </div>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="about-card">
+      <h3>🏆 What Is Science Olympiad?</h3>
+      <p>Science Olympiad is a national STEM competition where student teams compete in events covering biology, earth science, chemistry, physics, technology, and engineering. Virginia Association of Science Olympiad (VASO) runs the Division A program for elementary students in Grades 3–4.</p>
+    </div>
+  </div>
+    </div>
+  </div>
+</div><!-- end .page -->
+
+<footer>
+  <p>VA Division A Science Olympiad &nbsp;·&nbsp; Student Portal &nbsp;·&nbsp; 2025–2026</p>
+  <p><a href="https://www.virginiaso.org/div-a" target="_blank">VASO.ORG</a> &nbsp;·&nbsp; <a href="https://scioly.org" target="_blank">SCIOLY.ORG</a> &nbsp;·&nbsp; Rules Manual v9.01</p>
+</footer>
+
+<script>
+// ── Dropdown toggle ──
+window.toggleDrop = function(btn) {
+  const item = btn.closest('.gnav-item');
+  const isOpen = item.classList.contains('open');
+  // close all dropdowns first
+  document.querySelectorAll('.gnav-item.open').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+};
+// Close dropdown when clicking outside
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.gnav-item')) {
+    document.querySelectorAll('.gnav-item.open').forEach(el => el.classList.remove('open'));
+  }
+});
+// Close dropdown when a link inside it is clicked
+document.querySelectorAll('.gnav-drop a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.querySelectorAll('.gnav-item.open').forEach(el => el.classList.remove('open'));
+  });
+});
+// ── Theme ──
+(function(){
+  const m = localStorage.getItem('va-theme') || 'dark';
+  const btn = document.getElementById('theme-toggle');
+  if(m === 'light'){ document.body.classList.add('light-mode'); if(btn) btn.textContent = '🌙'; }
+  else { if(btn) btn.textContent = '☀️'; }
+  window.toggleTheme = function(){
+    const l = document.body.classList.toggle('light-mode');
+    localStorage.setItem('va-theme', l ? 'light' : 'dark');
+    document.getElementById('theme-toggle').textContent = l ? '🌙' : '☀️';
+  };
+})();
+</script>
+</body>
+</html>

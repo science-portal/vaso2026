@@ -1,141 +1,108 @@
 # VA Division A Science Olympiad — Student Portal
 
-A self-contained student study portal for the **2025–2026 Virginia Association of Science Olympiad (VASO) Division A** season, built for Grades 3–4 competitors. All content is sourced directly from the official VA Division A Tournament Rules Manual v9.01.
+A student study portal for **Virginia Science Olympiad Division A** (grades 3–5). The home page always shows the **current season (2026–2027)**. Past seasons are archived in year folders, and you can switch between them with the **2026 / 2027** toggle in the menu bar.
 
-**Live site:** `https://yourusername.github.io/your-repo-name/`
+**Live site:** https://science-portal.github.io/vaso2027/
+
+All event content follows the official **2026–2027 VA Division A Rules Manual**. The study guides, slides, and practice tests are unofficial study aids written for practice. They are not VASO tests.
 
 ---
 
-## What's Included
+## 2026–2027 Events
 
-### Build Events (6)
+### Build Events (10) · coach scheduled · 45 min · ANSI Z87+ glasses
 
-| Event | Page | Highlights |
+| Event | Page | Grade |
 |---|---|---|
-| 🌉 Bridge Building | `bridge.html` | Truss types, scoring formula, shopping list, practice test |
-| 🗼 Tower Building | `tower.html` | Tower types, stability concepts, checklist, practice test |
-| 🚀 Astronaut Lander | `lander.html` | Forces, microgravity, parachute physics, practice test |
-| 🥚 Bungee Egg Drop | `bungee.html` | GPE/KE/EPE, rubber band design, scoring, practice test |
-| 🚗 Gravity Vehicle | `gravity.html` | Six simple machines, gravity & friction, K'nex build strategy, practice test |
-| 🏰 Storm the Castle | `castle.html` | Catapult history & types, Trebuchet/Ballista/Onager/Mangonel, build strategy, practice test |
+| 🎈 Balloon Racer | `balloon.html` | 3rd |
+| 🌉 Truss Bridge | `truss.html` | 3rd |
+| 🚀 Astronaut Lander | `lander.html` | 3–5 |
+| 🪢 Bungee Drop | `bungee.html` | 3–5 |
+| 🛩️ Glider | `glider.html` | 3–5 |
+| 🛸 Hovercraft | `hovercraft.html` | 3–5 |
+| 💧 Hydraulics | `hydraulics.html` | 3–5 |
+| 🚁 Rubber Band Helicopter | `helicopter.html` | 3–5 |
+| ⛵ Sail Car | `sailcar.html` | 3–5 |
+| 🗼 Tower Building | `tower.html` | 3–5 |
 
-### Written Events (4)
+### Written Events (10) · scheduled · 30 min
 
-| Event | Page | Highlights |
+| Event | Page | Grade |
 |---|---|---|
-| 🌊 Ocean Science | `ocean.html` | Ocean zones, currents, food webs, 2 test levels |
-| 📊 Data Investigations | `data.html` | Graphs, variables, mean/median/mode, practice test |
-| 🧠 Nervous System | `nervous.html` | Neurons, CNS/PNS, sensory organs, practice test |
-| ⚡ Shock Value | `shock.html` | Ohm's Law, circuits, breadboard build, practice test |
+| 🌳 Biomes | `biomes.html` | 3rd |
+| 🫀 Human Body | `humanbody.html` | 3rd |
+| 🍎 Anatomy — Digestive System | `anatomy.html` | 3–5 |
+| ⭐ Astronomy — Stellar Evolution | `astronomy.html` | 3–5 |
+| ⚡ Energy | `energy.html` | 3–5 |
+| 🧬 Genetics | `genetics.html` | 3–5 |
+| 🔦 Optics (incl. Laser Shoot) | `optics.html` | 3–5 |
+| ⚗️ Periodic Table | `periodic.html` | 3–5 |
+| 🗺️ Road Scholar | `roadscholar.html` | 3–5 |
+| 🔍 Super Sleuths (indirect-vent goggles) | `sleuths.html` | 3–5 |
+
+*Picture This* (3rd grade) and *Codebusters* are listed on the home page as **coming soon**.
+
+### Tournaments
+
+| Date | Location |
+|---|---|
+| March 6, 2027 | C.G. Woodson High School |
+| April 3, 2027 | Lake Braddock Secondary School |
 
 ---
 
-## Features
+## What each event page has
 
-- **10 tabs per build event** — Overview, Materials, Scoring, Study Guide, Build Strategy, Tips, Slides, Shopping List, Checklist, Practice Test
-- **4 tabs per written event** — Overview, Topics, Vocabulary, Practice Test
-- **Auto-graded practice tests** — Multiple choice, True/False, and fill-in-the-blank with instant feedback
-- **Interactive shopping lists** — Walmart-specific with aisle locations, checkboxes, and live subtotal
-- **Pre-competition checklists** — Clickable items covering rules, gear, and strategy
-- **Study slides** — PDF and editable `.pptx` downloads for every event
-- **Light / dark mode** — Persists across all pages via `localStorage`
-- **Fully responsive** — Works on desktop, tablet, and mobile
-- **No dependencies** — Pure HTML, CSS, and vanilla JavaScript. No frameworks, no build step, no server required
+- **Build events:** Overview · Materials · Scoring (formula, worked example, tiebreakers) · Study Guide · Vocabulary flashcards · Build Strategy · Tips · Slides & Test · Practice Shopping List · Checklist
+- **Written events:** Overview · Study Guide · Vocabulary flashcards · Skills Practice · Tips · Slides & Test · Checklist
+- **Practice tests** (`tests/`): 25 auto-graded questions per event (multiple choice, true/false, fill-in), with progress tracking, a score breakdown, and printing
+- **Study slides** (`slides/`): 16:9 PDF deck per event (about 15–18 slides)
+- Light/dark mode, plus checklists and shopping lists that save on the device
+- Works on phones, keyboard friendly, and prints cleanly
+
+Where the rules manual has inconsistencies (Astronaut Lander and Sail Car maximum points, the Hydraulics height definition, the Rubber Band Helicopter time formula, Optics Competition Accuracy), the event page shows a **"Note on the rules manual"** box. Confirm these with your Event Supervisor.
 
 ---
 
-## File Structure
+## File structure
 
 ```
 /
-├── index.html                          # Home page — dropdown nav + event cards
-├── bridge.html                         # Bridge Building
-├── tower.html                          # Tower Building
-├── lander.html                         # Astronaut Lander
-├── bungee.html                         # Bungee Egg Drop
-├── gravity.html                        # Gravity Vehicle
-├── castle.html                         # Storm the Castle
-├── ocean.html                          # Ocean Science
-├── data.html                           # Data Investigations
-├── nervous.html                        # Anatomy — Nervous System
-├── shock.html                          # Shock Value
-│
-├── slides/                             # Study slide decks (PDF)
-│   ├── Bridge_Building_StudySlides.pdf
-│   ├── Tower_Building_StudySlides.pdf
-│   ├── Tower_Building_ProjectSlides.pdf
-│   ├── Bungee_Egg_Drop_StudySlides.pdf
-│   ├── Bungee_Egg_Drop_ProjectSlides.pdf
-│   ├── Astronaut_Lander_StudySlides.pdf
-│   ├── Astronaut_Lander_ProjectSlides.pdf
-│   ├── Data_Investigations_StudySlides.pdf
-│   ├── Ocean_Study_Slides_3rdGrade.pdf
-│   └── Ocean_Olympiad_StudySlides.pdf
-│
-├── pptx/                               # Editable PowerPoint versions
-│   ├── Bridge_Building_StudySlides.pptx
-│   ├── Tower_Building_ProjectSlides.pptx
-│   ├── Bungee_Egg_Drop_ProjectSlides.pptx
-│   ├── Astronaut_Lander_ProjectSlides.pptx
-│   └── Data_Investigations_StudySlides.pptx
-│
-└── tests/                              # Standalone test and instruction pages
-    ├── Bungee_Egg_Drop_Test.html
-    ├── Bungee_Egg_Drop_Instructions.html
-    ├── Astronaut_Lander_Test.html
-    ├── Astronaut_Lander_Instructions.html
-    ├── Tower_Building_Test.html
-    ├── Tower_Instructions.html
-    ├── Data_Investigations_Test.html
-    ├── Ocean_Test_3rdGrade.html
-    └── Ocean_Olympiad_Test.html
+├── index.html              # 2026–27 home page (landing page)
+├── <event>.html            # 20 event pages
+├── tests/<Event>_Test.html # 20 practice tests
+├── slides/<Event>_StudySlides.pdf
+├── assets/site.css         # shared styles (dark + light theme)
+├── assets/site.js          # nav, tabs, flashcards, checklists, test grading
+├── _generator/             # Python source that builds the 2026–27 pages (ignored by GitHub Pages)
+│   ├── data_*.py           # all event content, rules, and test questions
+│   ├── build.py            # writes index, event pages, tests
+│   └── slides.py           # renders slide PDFs with headless Chrome
+└── 2026/                   # archived 2025–2026 season (original site, unchanged except for the year switch)
 ```
 
----
+### Editing content
 
-## Safety Requirements
+Edit the event data in `_generator/data_*.py`, then rebuild:
 
-| Event | Required Eyewear |
-|---|---|
-| Bridge Building | ANSI Z87+ impact glasses |
-| Tower Building | ANSI Z87+ impact glasses |
-| Astronaut Lander | ANSI Z87+ impact glasses |
-| Bungee Egg Drop | ANSI Z87 **D3** splash/droplet goggles (full seal, "D3" on label) |
-| Gravity Vehicle | ANSI Z87+ impact glasses |
-| Storm the Castle | ANSI Z87+ impact glasses |
-| Ocean, Data, Nervous System, Shock Value | None required |
+```bash
+python3 _generator/build.py        # pages + tests
+python3 _generator/slides.py       # slide PDFs (needs: pip install playwright + Chrome)
+```
 
-Safety gear is **not provided** at events. Teams must bring their own. Competing without proper eyewear results in a no-show score.
+### Starting a new season
 
----
-
-## Tournament Schedule
-
-| Date | Tournaments | Location |
-|---|---|---|
-| April 18, 2026 | Blueprint & Infrared | Oakton High School |
-| April 25, 2026 | Chlorophyll & Dark Matter | Lake Braddock Secondary |
-
-Teams compete in a morning or afternoon half-day session. Written events follow a fixed schedule; build events are coach-scheduled within designated time slots.
+1. Move the current root pages, `tests/`, and `slides/` into a new year folder, for example `2027/`.
+2. Point that folder's `assets/` links at `../assets/` (or copy `assets/` into it).
+3. Add the new year to the `yr-switch` in `_generator/build.py`, update the data files, and rebuild.
 
 ---
 
 ## Deploying on GitHub Pages
 
-1. Create a public GitHub repository
-2. Upload all files with `index.html` at the root (not inside a subfolder)
-3. Go to **Settings → Pages**, set branch to `main`, folder to `/ (root)`
-4. Your site will be live at `https://yourusername.github.io/repo-name/` within a minute
+Settings → Pages → branch `main`, folder `/ (root)`. The site goes live at `https://science-portal.github.io/vaso2027/`.
 
-To update a page, edit the file directly in GitHub and commit — changes go live automatically.
+## Links
 
----
-
-## Source & Disclaimer
-
-All rules, materials lists, scoring formulas, and event descriptions are drawn from the **2025–2026 VA Division A Tournament Rules Manual (v9.01)**. Study guides, slides, shopping lists, and practice tests are supplementary preparation resources and are not official VASO materials.
-
-Per the rules manual, Division A does not release previous test questions. Practice tests in this portal are original study aids written for preparation purposes only.
-
-- [VASO official site](https://www.virginiaso.org/div-a)
+- [VASO Division A](https://www.virginiaso.org/div-a)
 - [Science Olympiad national](https://www.soinc.org)
