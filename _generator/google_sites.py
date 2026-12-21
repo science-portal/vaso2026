@@ -123,7 +123,7 @@ def home():
     h += "<h2>📝 Written Events</h2>" + p("Scheduled · 30 minutes · tests, stations & labs · no notes allowed")
     h += "<ul>" + "".join(f"<li>{e['icon']} <b>{esc(e['name'])}</b>{' (3rd grade)' if e['grade']=='3rd' else ''} — {esc(e['card'])}</li>" for e in WRITTEN)
     h += "".join(f"<li>{c['icon']} <b>{esc(c['name'])}</b> — <i>coming soon</i></li>" for c in COMING_SOON) + "</ul>"
-    h += f'<p><b>📂 <a href="{FOLDER_URL}">All study slides and practice tests (Google Drive folder)</a></b></p>'
+    h += "<p><b>✏️ Every event page has a free, auto-graded Google Forms practice test and a study-slide PDF.</b></p>"
     h += "<h2>✅ Know Before You Go</h2>"
     h += "<h3>🥽 Eye protection</h3>" + ul(["**Every build event:** ANSI **Z87+** impact-rated safety glasses (the mark must be on them).", "**Super Sleuths:** **indirect-vent chemical splash goggles** (Category C).", "Regular eyeglasses and face shields don't count. Teams bring their own — no eyewear, no competing."])
     h += "<h3>🧮 Calculators</h3>" + p("Only **Class I** calculators are allowed in Division A: basic 4- or 5-function (add, subtract, multiply, divide, square root). No scientific or graphing calculators.")
