@@ -104,7 +104,7 @@ python3 _generator/slides.py       # slide PDFs (needs: pip install playwright +
 
 A native Google Sites copy of the 2026–27 portal lives in the **vaso.projects@gmail.com** account:
 
-- **Site:** "VA Division A Science Olympiad" in Google Sites, with a Home page, a Build Events section (10 pages), and a Written Events section (10 pages). It stays a private draft until it's published.
+- **Site:** "VA Division A Science Olympiad" in Google Sites, with a Home page, a Build Events section (10 pages), and a Written Events section (10 pages). Published at https://sites.google.com/view/vaso2027 (viewable by anyone).
 - **Practice tests:** 20 auto-graded **Google Forms quizzes** (25 questions each, instant score). Fill-in-the-blank questions become multiple choice so Forms can grade them.
 - **Study slides:** the 20 PDFs are in the Drive folder *VA Division A Science Olympiad 2026-27 / Study Slides*, viewable by anyone with the link.
 - **How it was built:** `_generator/google_sites.py` exports each page as paste-ready HTML, and `_generator/google_sites/Code.gs` (an Apps Script) creates the Forms and the Drive files. Run `buildAll()` again after changing questions; quizzes that are already complete are skipped.
